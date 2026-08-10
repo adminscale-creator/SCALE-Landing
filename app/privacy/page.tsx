@@ -12,7 +12,8 @@ function BrandMark() {
   return (
     <span className="brand-lockup brand-lockup--light">
       <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="12" fill="#557FAE" />
+        <circle cx="24" cy="24" r="23" fill="#4779A8" />
+        <path d="M8 27c7-9 19-15 34-12" fill="none" stroke="#79C4C8" strokeOpacity=".42" strokeWidth="4" />
         <path
           d="M15 13v22M15 13h21M15 22h16M15 31h11"
           fill="none"
@@ -20,7 +21,7 @@ function BrandMark() {
           strokeLinecap="round"
           strokeWidth="5"
         />
-        <circle cx="36" cy="13" r="3.5" fill="#BFD1E3" />
+        <circle cx="36" cy="13" r="3.5" fill="#D8B66F" />
       </svg>
       <span className="brand-word">SCALE<small>Growth Partners</small></span>
     </span>
@@ -38,7 +39,7 @@ export default function PrivacyPage() {
       </header>
 
       <article className="legal-content">
-        <p className="legal-kicker">Draft • Updated August 6, 2026</p>
+        <p className="legal-kicker">Draft • Updated August 10, 2026</p>
         <h1>Privacy Policy</h1>
         <p className="legal-status">
           This is a working draft pending legal review and approval. It is provided for transparency and
@@ -55,7 +56,7 @@ export default function PrivacyPage() {
         <p>When you submit the website contact form, SCALE may collect:</p>
         <ul>
           <li>Your full name, business name, phone number, and email address</li>
-          <li>Your business type and preferred contact method</li>
+          <li>Your business type, preferred contact method, and preferred language</li>
           <li>The services or support you are interested in</li>
           <li>Any additional information you choose to include in your message</li>
           <li>Basic submission details such as the source page and date received</li>

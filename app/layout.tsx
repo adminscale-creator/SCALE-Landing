@@ -11,7 +11,7 @@ import "./globals.css";
 
 const title = "SCALE Growth Partners | Business Growth, Content, and Marketing Support";
 const description =
-  "Hands-on content, marketing, technology, CRM, and operations support for owner-operated businesses throughout Gwinnett County, Georgia.";
+  "Bilingual, hands-on content, marketing, technology, CRM, and operations support for owner-operated businesses throughout Gwinnett County, Georgia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://workwithscale.com"),
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "Airtable CRM setup",
     "business systems",
     "website creation",
+    "bilingual small business support",
   ],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#102A43",
+  themeColor: "#07182E",
   colorScheme: "light",
 };
 

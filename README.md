@@ -32,6 +32,7 @@ The Airtable table should include fields matching these API keys:
 - `email`
 - `businessType`
 - `preferredContact`
+- `preferredLanguage`
 - `servicesNeeded`
 - `message`
 - `consent`

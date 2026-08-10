@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="390" height="96" viewBox="0 0 390 96" role="img" aria-labelledby="title desc">
   <title id="title">SCALE Growth Partners</title>
   <desc id="desc">SCALE logo with the ascending E growth mark.</desc>
-  <rect x="2" y="2" width="92" height="92" rx="22" fill="#557FAE"/>
+  <circle cx="48" cy="48" r="46" fill="#4779A8"/>
+  <path d="M9 55c14-19 39-31 78-24" fill="none" stroke="#79C4C8" stroke-opacity=".42" stroke-width="8"/>
   <path d="M28 25v47M28 25h43M28 47h33M28 70h23" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="9"/>
-  <circle cx="71" cy="25" r="6" fill="#BFD1E3"/>
+  <circle cx="71" cy="25" r="6" fill="#D8B66F"/>
   <text x="118" y="60" fill="#0B2038" font-family="Manrope,Arial,sans-serif" font-size="50" font-weight="800" letter-spacing="5">SCALE</text>
-  <text x="120" y="83" fill="#557FAE" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">GROWTH PARTNERS</text>
+  <text x="120" y="83" fill="#4779A8" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">GROWTH PARTNERS</text>
 </svg>

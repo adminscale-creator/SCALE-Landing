@@ -31,6 +31,7 @@ const serviceCategories = [
       "Content planning and calendars",
       "Platform coordination",
       "Captions, messaging, and posting guidance",
+      "English and Spanish content support",
       "Customer engagement support",
       "Consistent online visibility",
     ],
@@ -151,7 +152,7 @@ const trustPoints = [
   "Professional content",
   "Practical systems",
   "Clear next steps",
-  "Local-business focus",
+  "Bilingual support available",
   "Hands-on support",
   "One connected growth partner",
 ];
@@ -160,7 +161,8 @@ function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand-lockup${light ? " brand-lockup--light" : ""}`}>
       <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="12" fill="#557FAE" />
+        <circle cx="24" cy="24" r="23" fill="#4779A8" />
+        <path d="M8 27c7-9 19-15 34-12" fill="none" stroke="#79C4C8" strokeOpacity=".42" strokeWidth="4" />
         <path
           d="M15 13v22M15 13h21M15 22h16M15 31h11"
           fill="none"
@@ -168,7 +170,7 @@ function BrandMark({ light = false }: { light?: boolean }) {
           strokeLinecap="round"
           strokeWidth="5"
         />
-        <circle cx="36" cy="13" r="3.5" fill="#BFD1E3" />
+        <circle cx="36" cy="13" r="3.5" fill="#D8B66F" />
       </svg>
       <span className="brand-word">
         SCALE
@@ -198,6 +200,15 @@ function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.8 12h16.4M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5S14.3 18.1 12 20.5M12 3.5C9.7 5.9 8.5 8.7 8.5 12s1.2 6.1 3.5 8.5" />
     </svg>
   );
 }
@@ -245,6 +256,11 @@ export default function Home() {
               SCALE helps local businesses create better content, strengthen their online presence, and create
               more opportunities to connect with customers.
             </p>
+            <div className="bilingual-pill">
+              <GlobeIcon />
+              <span>Bilingual support available</span>
+              <strong>English / Español</strong>
+            </div>
             <div className="hero-actions">
               <a className="button button--copper" href="#contact">
                 Let&apos;s Talk About Your Business <ArrowIcon />
@@ -291,12 +307,14 @@ export default function Home() {
             <span>CRM systems</span><i />
             <span>AI workflows</span><i />
             <span>Business operations</span><i />
+            <span>English &amp; Spanish support</span><i />
             <span>Content creation</span><i />
             <span>Customer outreach</span><i />
             <span>Websites</span><i />
             <span>CRM systems</span><i />
             <span>AI workflows</span><i />
             <span>Business operations</span><i />
+            <span>English &amp; Spanish support</span><i />
           </div>
         </div>
       </section>
@@ -442,6 +460,10 @@ export default function Home() {
             <a href="#contact" className="text-link">
               See what support could look like <ArrowIcon />
             </a>
+            <div className="trust-language">
+              <GlobeIcon />
+              <span><strong>English / Español</strong>Bilingual support is available for client communication and content.</span>
+            </div>
           </div>
           <div className="trust-list">
             {trustPoints.map((point, index) => (
@@ -475,6 +497,7 @@ export default function Home() {
               </a>
             </div>
             <p className="service-area">Serving owner-operated businesses throughout Gwinnett County, Georgia.</p>
+            <p className="language-support">English / Español — choose the language you are most comfortable using.</p>
           </div>
           <LeadForm />
         </div>
