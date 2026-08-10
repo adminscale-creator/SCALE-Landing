@@ -31,6 +31,7 @@ const serviceCategories = [
       "Content planning and calendars",
       "Platform coordination",
       "Captions, messaging, and posting guidance",
+      "English and Spanish content support",
       "Customer engagement support",
       "Consistent online visibility",
     ],
@@ -151,7 +152,7 @@ const trustPoints = [
   "Professional content",
   "Practical systems",
   "Clear next steps",
-  "Local-business focus",
+  "Bilingual support available",
   "Hands-on support",
   "One connected growth partner",
 ];
@@ -160,7 +161,8 @@ function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand-lockup${light ? " brand-lockup--light" : ""}`}>
       <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="12" fill="#557FAE" />
+        <circle cx="24" cy="24" r="23" fill="#4779A8" />
+        <path d="M8 27c7-9 19-15 34-12" fill="none" stroke="#79C4C8" strokeOpacity=".42" strokeWidth="4" />
         <path
           d="M15 13v22M15 13h21M15 22h16M15 31h11"
           fill="none"
@@ -168,7 +170,7 @@ function BrandMark({ light = false }: { light?: boolean }) {
           strokeLinecap="round"
           strokeWidth="5"
         />
-        <circle cx="36" cy="13" r="3.5" fill="#BFD1E3" />
+        <circle cx="36" cy="13" r="3.5" fill="#D8B66F" />
       </svg>
       <span className="brand-word">
         SCALE
@@ -202,6 +204,15 @@ function MailIcon() {
   );
 }
 
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.8 12h16.4M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5S14.3 18.1 12 20.5M12 3.5C9.7 5.9 8.5 8.7 8.5 12s1.2 6.1 3.5 8.5" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <main>
@@ -212,8 +223,8 @@ export default function Home() {
           </a>
           <nav className="nav-links" aria-label="Primary navigation">
             <a href="#services">Services</a>
-            <a href="#process">How it works</a>
-            <a href="#founder">Founder offer</a>
+            <a href="#process">How It Works</a>
+            <a href="#founder">Founder Offer</a>
             <a href="#contact">Contact</a>
           </nav>
           <a className="header-call" href={PHONE_HREF}>
@@ -224,8 +235,8 @@ export default function Home() {
             <summary aria-label="Open navigation"><span /><span /></summary>
             <nav aria-label="Mobile navigation">
               <a href="#services">Services</a>
-              <a href="#process">How it works</a>
-              <a href="#founder">Founder offer</a>
+              <a href="#process">How It Works</a>
+              <a href="#founder">Founder Offer</a>
               <a href="#contact">Contact</a>
               <a href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
             </nav>
@@ -237,7 +248,7 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy reveal">
-            <p className="eyebrow eyebrow--light">Gwinnett County small-business support</p>
+            <p className="eyebrow eyebrow--light">Small-business support, locally and remotely</p>
             <h1>
               Turn Your Business Into a Brand <span>People Remember.</span>
             </h1>
@@ -245,6 +256,11 @@ export default function Home() {
               SCALE helps local businesses create better content, strengthen their online presence, and create
               more opportunities to connect with customers.
             </p>
+            <div className="bilingual-pill">
+              <GlobeIcon />
+              <span>Bilingual support available</span>
+              <strong>English / Español</strong>
+            </div>
             <div className="hero-actions">
               <a className="button button--copper" href="#contact">
                 Let&apos;s Talk About Your Business <ArrowIcon />
@@ -262,24 +278,13 @@ export default function Home() {
           <div className="hero-visual reveal reveal--delay">
             <div className="hero-image-wrap">
               <Image
-                src="/scale-local-business-hero.webp"
-                alt="A local barbershop owner reviewing video content with a creative partner"
+                src="/scale-workspace-editorial-v2.webp"
+                alt="A naturally lit creative workspace with a camera, laptop, phone, and planning notebook"
                 width={1536}
                 height={864}
                 priority
                 sizes="(max-width: 800px) 92vw, 46vw"
               />
-              <div className="image-shade" />
-              <div className="image-tag">
-                <span>Hands-on local partnership</span>
-                <strong>Creative work and practical systems, connected.</strong>
-              </div>
-            </div>
-            <div className="growth-card" aria-label="SCALE support areas">
-              <span className="growth-card__label">A connected approach</span>
-              <div><span>Brand</span><i /></div>
-              <div><span>Systems</span><i /></div>
-              <div><span>Outreach</span><i /></div>
             </div>
           </div>
         </div>
@@ -291,12 +296,14 @@ export default function Home() {
             <span>CRM systems</span><i />
             <span>AI workflows</span><i />
             <span>Business operations</span><i />
+            <span>English &amp; Spanish support</span><i />
             <span>Content creation</span><i />
             <span>Customer outreach</span><i />
             <span>Websites</span><i />
             <span>CRM systems</span><i />
             <span>AI workflows</span><i />
             <span>Business operations</span><i />
+            <span>English &amp; Spanish support</span><i />
           </div>
         </div>
       </section>
@@ -420,12 +427,6 @@ export default function Home() {
                 Ask About the Founder Offer <ArrowIcon />
               </a>
             </div>
-            <div className="founder-graphic" aria-hidden="true">
-              <span className="growth-bar growth-bar--one" />
-              <span className="growth-bar growth-bar--two" />
-              <span className="growth-bar growth-bar--three" />
-              <i />
-            </div>
           </div>
         </div>
       </section>
@@ -442,6 +443,10 @@ export default function Home() {
             <a href="#contact" className="text-link">
               See what support could look like <ArrowIcon />
             </a>
+            <div className="trust-language">
+              <GlobeIcon />
+              <span><strong>English / Español</strong>Bilingual support is available for client communication and content.</span>
+            </div>
           </div>
           <div className="trust-list">
             {trustPoints.map((point, index) => (
@@ -474,7 +479,10 @@ export default function Home() {
                 <span><small>Email SCALE</small><strong>{EMAIL}</strong></span>
               </a>
             </div>
-            <p className="service-area">Serving owner-operated businesses throughout Gwinnett County, Georgia.</p>
+            <p className="service-area">
+              Supporting local businesses with strategy, creative, website, CRM, and systems services available remotely.
+            </p>
+            <p className="language-support">English / Español — choose the language you are most comfortable using.</p>
           </div>
           <LeadForm />
         </div>
@@ -496,8 +504,8 @@ export default function Home() {
           <div className="footer-brand">
             <BrandMark light />
             <p>
-              Practical growth, content, technology, and operations support for owner-operated businesses in
-              Gwinnett County.
+              Practical growth, content, technology, and operations support for owner-operated businesses—locally
+              and remotely.
             </p>
           </div>
           <div>
@@ -511,7 +519,7 @@ export default function Home() {
             <p className="footer-label">Contact</p>
             <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <span>Gwinnett County, Georgia</span>
+            <span>Local support • Remote services available</span>
           </div>
           <div>
             <p className="footer-label">Follow</p>

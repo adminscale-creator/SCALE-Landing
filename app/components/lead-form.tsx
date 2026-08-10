@@ -47,6 +47,7 @@ export default function LeadForm() {
       email: String(formData.get("email") || ""),
       businessType: String(formData.get("businessType") || ""),
       preferredContact: String(formData.get("preferredContact") || ""),
+      preferredLanguage: String(formData.get("preferredLanguage") || ""),
       servicesNeeded: selectedServices.join(", "),
       message: String(formData.get("message") || ""),
       consent: formData.get("consent") === "yes",
@@ -109,6 +110,14 @@ export default function LeadForm() {
             <option>Phone call</option>
             <option>Text message</option>
             <option>Email</option>
+          </select>
+        </label>
+        <label className="language-field">
+          Preferred language / Idioma preferido
+          <select name="preferredLanguage" defaultValue="No preference">
+            <option value="English">English</option>
+            <option value="Spanish">Español</option>
+            <option value="No preference">No preference / Sin preferencia</option>
           </select>
         </label>
       </div>

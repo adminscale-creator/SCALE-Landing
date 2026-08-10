@@ -9,6 +9,7 @@ type LeadPayload = {
   email?: unknown;
   businessType?: unknown;
   preferredContact?: unknown;
+  preferredLanguage?: unknown;
   servicesNeeded?: unknown;
   message?: unknown;
   consent?: unknown;
@@ -42,6 +43,7 @@ export async function POST(request: NextRequest) {
   const email = clean(body.email, 180).toLowerCase();
   const businessType = clean(body.businessType, 120);
   const preferredContact = clean(body.preferredContact, 80);
+  const preferredLanguage = clean(body.preferredLanguage, 40) || "No preference";
   const servicesNeeded = clean(body.servicesNeeded, 1000);
   const message = clean(body.message, 3000);
   const source = clean(body.source, 120) || "workwithscale.com";
@@ -92,6 +94,7 @@ export async function POST(request: NextRequest) {
               email,
               businessType,
               preferredContact,
+              preferredLanguage,
               servicesNeeded,
               message,
               consent,

@@ -1,6 +1,6 @@
 # SCALE Growth Partners Website
 
-Conversion-focused Next.js landing page for [SCALE Growth Partners](https://workwithscale.com), serving owner-operated businesses throughout Gwinnett County, Georgia.
+Conversion-focused Next.js landing page for [SCALE Growth Partners](https://workwithscale.com), supporting owner-operated businesses locally and through remote-ready services.
 
 ## Local development
 
@@ -32,6 +32,7 @@ The Airtable table should include fields matching these API keys:
 - `email`
 - `businessType`
 - `preferredContact`
+- `preferredLanguage`
 - `servicesNeeded`
 - `message`
 - `consent`
