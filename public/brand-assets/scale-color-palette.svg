@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">SCALE expanded brand color palette</title>
+  <desc id="desc">Official SCALE primary, accent, surface, and text colors with hexadecimal values.</desc>
+  <rect width="1600" height="1000" fill="#F7FAFC"/>
+  <text x="110" y="118" fill="#0B2745" font-family="Manrope,Arial,sans-serif" font-size="66" font-weight="800">SCALE Brand Colors</text>
+  <text x="112" y="170" fill="#536A7F" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="600" letter-spacing="3">PRIMARY · ACCENT · SURFACE · TEXT</text>
+  <g font-family="Inter,Arial,sans-serif">
+    <g transform="translate(110 240)">
+      <rect width="420" height="220" rx="34" fill="#07182E"/>
+      <text x="34" y="156" fill="#FFFFFF" font-size="28" font-weight="700">Deep Navy</text>
+      <text x="34" y="193" fill="#8AC7E6" font-size="22" font-weight="600">#07182E</text>
+    </g>
+    <g transform="translate(590 240)">
+      <rect width="420" height="220" rx="34" fill="#0B2745"/>
+      <text x="34" y="156" fill="#FFFFFF" font-size="28" font-weight="700">Midnight Navy</text>
+      <text x="34" y="193" fill="#8AC7E6" font-size="22" font-weight="600">#0B2745</text>
+    </g>
+    <g transform="translate(1070 240)">
+      <rect width="420" height="220" rx="34" fill="#4779A8"/>
+      <text x="34" y="156" fill="#FFFFFF" font-size="28" font-weight="700">Professional Blue</text>
+      <text x="34" y="193" fill="#E8F2F7" font-size="22" font-weight="600">#4779A8</text>
+    </g>
+    <g transform="translate(110 510)">
+      <rect width="300" height="174" rx="28" fill="#8AC7E6"/>
+      <text x="28" y="113" fill="#07182E" font-size="25" font-weight="700">Sky</text>
+      <text x="28" y="145" fill="#0B2745" font-size="20" font-weight="600">#8AC7E6</text>
+    </g>
+    <g transform="translate(470 510)">
+      <rect width="300" height="174" rx="28" fill="#79C4C8"/>
+      <text x="28" y="113" fill="#07182E" font-size="25" font-weight="700">Aqua</text>
+      <text x="28" y="145" fill="#0B2745" font-size="20" font-weight="600">#79C4C8</text>
+    </g>
+    <g transform="translate(830 510)">
+      <rect width="300" height="174" rx="28" fill="#9FA8D9"/>
+      <text x="28" y="113" fill="#07182E" font-size="25" font-weight="700">Periwinkle</text>
+      <text x="28" y="145" fill="#0B2745" font-size="20" font-weight="600">#9FA8D9</text>
+    </g>
+    <g transform="translate(1190 510)">
+      <rect width="300" height="174" rx="28" fill="#D8B66F"/>
+      <text x="28" y="113" fill="#07182E" font-size="25" font-weight="700">Champagne</text>
+      <text x="28" y="145" fill="#0B2745" font-size="20" font-weight="600">#D8B66F</text>
+    </g>
+    <g transform="translate(110 734)">
+      <rect width="300" height="154" rx="28" fill="#E8F2F7" stroke="#D5E3EC"/>
+      <text x="28" y="96" fill="#0B2745" font-size="25" font-weight="700">Mist</text>
+      <text x="28" y="128" fill="#536A7F" font-size="20" font-weight="600">#E8F2F7</text>
+    </g>
+    <g transform="translate(470 734)">
+      <rect width="300" height="154" rx="28" fill="#F7FAFC" stroke="#D5E3EC"/>
+      <text x="28" y="96" fill="#0B2745" font-size="25" font-weight="700">Cloud</text>
+      <text x="28" y="128" fill="#536A7F" font-size="20" font-weight="600">#F7FAFC</text>
+    </g>
+    <g transform="translate(830 734)">
+      <rect width="300" height="154" rx="28" fill="#FFFFFF" stroke="#D5E3EC"/>
+      <text x="28" y="96" fill="#0B2745" font-size="25" font-weight="700">White</text>
+      <text x="28" y="128" fill="#536A7F" font-size="20" font-weight="600">#FFFFFF</text>
+    </g>
+    <g transform="translate(1190 734)">
+      <rect width="300" height="154" rx="28" fill="#536A7F"/>
+      <text x="28" y="96" fill="#FFFFFF" font-size="25" font-weight="700">Slate</text>
+      <text x="28" y="128" fill="#E8F2F7" font-size="20" font-weight="600">#536A7F</text>
+    </g>
+  </g>
+</svg>

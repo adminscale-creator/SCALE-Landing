@@ -1,0 +1,28 @@
+SCALE — Official Brand Colors
+Updated August 2026
+
+CORE COLORS
+Deep Navy         #07182E   Dark backgrounds and high-contrast sections
+Midnight Navy     #0B2745   Primary brand color, headings, and buttons
+Professional Blue #4779A8   Primary accent, logo circle, and links
+White             #FFFFFF   Clean backgrounds and reversed logo use
+
+SUPPORTING ACCENTS
+Sky               #8AC7E6   Highlights and light-blue emphasis
+Aqua              #79C4C8   Secondary accent and subtle gradients
+Periwinkle        #9FA8D9   Supporting visual depth
+Champagne         #D8B66F   Restrained premium accent only
+
+SURFACES AND TEXT
+Mist              #E8F2F7   Light-blue section backgrounds
+Cloud             #F7FAFC   Main page background
+Slate             #536A7F   Supporting copy and secondary text
+
+TYPE
+Headings and logo: Manrope 700–800
+Body and interface: Inter 400–700
+
+USAGE
+Use Deep Navy or Midnight Navy as the anchor color. Use Professional Blue as
+the main accent. Sky, Aqua, Periwinkle, and Champagne should support the main
+system—not compete with it. Maintain strong contrast and generous white space.

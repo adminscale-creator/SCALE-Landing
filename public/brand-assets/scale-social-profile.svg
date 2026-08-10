@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">SCALE social profile logo</title>
+  <desc id="desc">SCALE growth mark centered on a midnight navy square for social profiles.</desc>
+  <rect width="1024" height="1024" rx="192" fill="#07182E"/>
+  <circle cx="512" cy="512" r="374" fill="#4779A8"/>
+  <path d="M206 568c114-160 314-257 626-201" fill="none" stroke="#79C4C8" stroke-opacity=".5" stroke-width="66"/>
+  <path d="M345 285v454M345 285h347M345 482h268M345 682h188" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="80"/>
+  <circle cx="692" cy="285" r="50" fill="#D8B66F"/>
+</svg>

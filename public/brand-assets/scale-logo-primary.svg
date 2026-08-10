@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="320" viewBox="0 0 1024 320" role="img" aria-labelledby="title desc">
+  <title id="title">SCALE Growth Partners primary logo</title>
+  <desc id="desc">Full-color horizontal SCALE Growth Partners logo on a transparent background.</desc>
+  <circle cx="150" cy="160" r="112" fill="#4779A8"/>
+  <path d="M58 178c34-48 94-77 188-60" fill="none" stroke="#79C4C8" stroke-opacity=".46" stroke-width="20"/>
+  <path d="M100 92v136M100 92h104M100 151h80M100 211h56" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="24"/>
+  <circle cx="204" cy="92" r="15" fill="#D8B66F"/>
+  <text x="310" y="171" fill="#0B2745" font-family="Manrope,Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="14">SCALE</text>
+  <text x="318" y="230" fill="#4779A8" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="9">GROWTH PARTNERS</text>
+</svg>

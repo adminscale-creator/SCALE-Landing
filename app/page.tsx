@@ -213,6 +213,14 @@ function GlobeIcon() {
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
     <main>
@@ -488,6 +496,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="brand-assets-teaser" aria-labelledby="brand-assets-heading">
+        <div className="shell brand-assets-teaser__inner">
+          <div>
+            <p className="eyebrow">Official brand library</p>
+            <h2 id="brand-assets-heading">Logos and Colors, Ready to Download.</h2>
+            <p>
+              Access the approved SCALE logo variations, social profile mark, expanded color palette, and
+              reusable website color tokens.
+            </p>
+          </div>
+          <Link className="button button--navy" href="/brand-assets">
+            <DownloadIcon /> View Brand Assets
+          </Link>
+        </div>
+      </section>
+
       <section className="final-cta" aria-labelledby="final-heading">
         <div className="shell final-cta__inner">
           <p className="eyebrow">Your next chapter can start here</p>
@@ -514,6 +538,7 @@ export default function Home() {
             <a href="#process">How it works</a>
             <a href="#founder">Founder offer</a>
             <a href="#contact">Contact</a>
+            <Link href="/brand-assets">Brand assets</Link>
           </div>
           <div>
             <p className="footer-label">Contact</p>
@@ -530,7 +555,10 @@ export default function Home() {
         </div>
         <div className="shell footer-bottom">
           <p>© {new Date().getFullYear()} SCALE Growth Partners. All rights reserved.</p>
-          <Link href="/privacy">Privacy Policy</Link>
+          <div>
+            <Link href="/brand-assets">Brand Assets</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+          </div>
         </div>
       </footer>
     </main>
