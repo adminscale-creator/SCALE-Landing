@@ -160,15 +160,15 @@ function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand-lockup${light ? " brand-lockup--light" : ""}`}>
       <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="12" fill="#1F6F5F" />
+        <rect width="48" height="48" rx="12" fill="#557FAE" />
         <path
           d="M15 13v22M15 13h21M15 22h16M15 31h11"
           fill="none"
-          stroke="#F5F1E8"
+          stroke="#FFFFFF"
           strokeLinecap="round"
           strokeWidth="5"
         />
-        <circle cx="36" cy="13" r="3.5" fill="#D9824D" />
+        <circle cx="36" cy="13" r="3.5" fill="#BFD1E3" />
       </svg>
       <span className="brand-word">
         SCALE
