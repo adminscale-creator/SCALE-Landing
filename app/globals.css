@@ -965,8 +965,9 @@ h2 {
 .founder-card {
   position: relative;
   overflow: hidden;
-  min-height: 470px;
-  padding: 74px;
+  min-height: 0;
+  padding: 88px 74px 78px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 38px 110px 38px 38px;
   background:
     radial-gradient(circle at 80% 20%, rgba(138, 199, 230, 0.28), transparent 26%),
@@ -1007,7 +1008,7 @@ h2 {
 .founder-copy {
   position: relative;
   z-index: 2;
-  max-width: 680px;
+  max-width: 760px;
 }
 
 .founder-copy h2 {
@@ -1031,40 +1032,6 @@ h2 {
 .button--ivory:hover {
   background: var(--white);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
-}
-
-.founder-graphic {
-  position: absolute;
-  right: 58px;
-  bottom: 0;
-  width: 300px;
-  height: 340px;
-  opacity: 0.4;
-}
-
-.growth-bar {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 46px;
-  border: 2px solid rgba(245, 241, 232, 0.55);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-}
-
-.growth-bar--one { right: 180px; height: 120px; }
-.growth-bar--two { right: 100px; height: 210px; }
-.growth-bar--three { right: 20px; height: 300px; }
-
-.founder-graphic i {
-  position: absolute;
-  top: 21px;
-  right: 4px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--copper);
-  box-shadow: 0 0 0 12px rgba(114, 152, 191, 0.16);
 }
 
 .trust {
@@ -1761,7 +1728,6 @@ h2 {
   .step-card:nth-child(2) .step-line i { display: none; }
   .founder-card { padding: 72px 48px; }
   .founder-copy { max-width: 580px; }
-  .founder-graphic { right: 10px; opacity: 0.18; }
   .trust-grid { grid-template-columns: 1fr; }
   .trust-copy { max-width: 650px; }
   .contact-grid { grid-template-columns: 1fr; gap: 50px; }
@@ -1802,7 +1768,6 @@ h2 {
   .founder { padding-top: 0; }
   .founder-card { min-height: auto; padding: 86px 25px 34px; border-radius: 24px 56px 24px 24px; }
   .founder-badge { top: 20px; right: auto; left: 24px; }
-  .founder-graphic { display: none; }
   .trust-list { grid-template-columns: 1fr; }
   .contact-form { padding: 23px 18px; border-radius: 22px 50px 22px 22px; }
   .form-heading { display: grid; gap: 6px; }

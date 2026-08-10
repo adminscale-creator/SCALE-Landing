@@ -248,7 +248,7 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy reveal">
-            <p className="eyebrow eyebrow--light">Gwinnett County small-business support</p>
+            <p className="eyebrow eyebrow--light">Small-business support, locally and remotely</p>
             <h1>
               Turn Your Business Into a Brand <span>People Remember.</span>
             </h1>
@@ -279,7 +279,7 @@ export default function Home() {
             <div className="hero-image-wrap">
               <Image
                 src="/scale-local-business-hero.webp"
-                alt="A local barbershop owner reviewing video content with a creative partner"
+                alt="A professional camera, smartphone, tablet, and planning tools arranged for content and business growth"
                 width={1536}
                 height={864}
                 priority
@@ -287,8 +287,8 @@ export default function Home() {
               />
               <div className="image-shade" />
               <div className="image-tag">
-                <span>Hands-on local partnership</span>
-                <strong>Creative work and practical systems, connected.</strong>
+                <span>Creative work. Remote-ready delivery.</span>
+                <strong>Content, systems, and strategy—built to work together.</strong>
               </div>
             </div>
             <div className="growth-card" aria-label="SCALE support areas">
@@ -438,12 +438,6 @@ export default function Home() {
                 Ask About the Founder Offer <ArrowIcon />
               </a>
             </div>
-            <div className="founder-graphic" aria-hidden="true">
-              <span className="growth-bar growth-bar--one" />
-              <span className="growth-bar growth-bar--two" />
-              <span className="growth-bar growth-bar--three" />
-              <i />
-            </div>
           </div>
         </div>
       </section>
@@ -496,7 +490,9 @@ export default function Home() {
                 <span><small>Email SCALE</small><strong>{EMAIL}</strong></span>
               </a>
             </div>
-            <p className="service-area">Serving owner-operated businesses throughout Gwinnett County, Georgia.</p>
+            <p className="service-area">
+              Supporting local businesses with strategy, creative, website, CRM, and systems services available remotely.
+            </p>
             <p className="language-support">English / Español — choose the language you are most comfortable using.</p>
           </div>
           <LeadForm />
@@ -519,8 +515,8 @@ export default function Home() {
           <div className="footer-brand">
             <BrandMark light />
             <p>
-              Practical growth, content, technology, and operations support for owner-operated businesses in
-              Gwinnett County.
+              Practical growth, content, technology, and operations support for owner-operated businesses—locally
+              and remotely.
             </p>
           </div>
           <div>
@@ -534,7 +530,7 @@ export default function Home() {
             <p className="footer-label">Contact</p>
             <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <span>Gwinnett County, Georgia</span>
+            <span>Local support • Remote services available</span>
           </div>
           <div>
             <p className="footer-label">Follow</p>

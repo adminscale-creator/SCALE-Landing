@@ -11,7 +11,7 @@ import "./globals.css";
 
 const title = "SCALE Growth Partners | Business Growth, Content, and Marketing Support";
 const description =
-  "Bilingual, hands-on content, marketing, technology, CRM, and operations support for owner-operated businesses throughout Gwinnett County, Georgia.";
+  "Bilingual, hands-on content, marketing, technology, CRM, and operations support for owner-operated businesses locally and remotely.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://workwithscale.com"),
@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   description,
   applicationName: "SCALE Growth Partners",
   keywords: [
-    "Gwinnett County small business support",
+    "local small business support",
+    "remote small business services",
     "small business marketing",
     "content creation",
     "social media strategy",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
         url: "/scale-local-business-hero.webp",
         width: 1536,
         height: 864,
-        alt: "A local business owner working with a creative partner",
+        alt: "A professional content-creation and business-growth workspace",
       },
     ],
   },
