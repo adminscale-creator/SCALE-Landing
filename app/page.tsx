@@ -1,55 +1,129 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import LeadForm from "./components/lead-form";
 
-import { FormEvent, useState } from "react";
-
-const PHONE_DISPLAY = "[INSERT PHONE NUMBER]";
-const PHONE_HREF = "";
-const EMAIL_DISPLAY = "[INSERT SCALE EMAIL]";
+const PHONE_DISPLAY = "470-756-2689";
+const PHONE_HREF = "tel:4707562689";
+const EMAIL = "admin.scalegrowth@gmail.com";
 
 const challenges = [
   "Inconsistent social media",
-  "Outdated photos and videos",
+  "Outdated photos, videos, or branding",
   "Not knowing what to post",
   "Limited time for marketing",
   "Difficulty reaching new customers",
-  "An unclear online image",
+  "Disorganized customer follow-up",
+  "No reliable CRM or lead process",
+  "Outdated websites or digital tools",
+  "Unclear systems and workflows",
+  "An inconsistent online image",
 ];
 
-const services = [
+const serviceCategories = [
   {
     number: "01",
-    title: "Social content",
-    copy: "Platform-ready posts designed around what makes your business worth choosing.",
+    title: "Social Media and Brand Presence",
+    summary:
+      "A clear, consistent presence that makes it easier for customers to recognize and understand your business.",
+    items: [
+      "Social media strategy",
+      "Profile optimization",
+      "Content planning and calendars",
+      "Platform coordination",
+      "Captions, messaging, and posting guidance",
+      "Customer engagement support",
+      "Consistent online visibility",
+    ],
   },
   {
     number: "02",
-    title: "Short-form video",
-    copy: "Natural, attention-holding videos that help customers see the people behind the business.",
+    title: "Content and Creative Production",
+    summary:
+      "Professional visuals and practical creative support built to feel authentic to your brand.",
+    items: [
+      "Professional photography",
+      "Short-form video, Reels, and TikToks",
+      "UGC-style content concepts",
+      "Video and photo editing",
+      "Adobe Premiere Pro and CapCut workflows",
+      "Graphics, flyers, and promotional creative",
+      "Basic logo and visual-branding support",
+    ],
   },
   {
     number: "03",
-    title: "Photo + visual branding",
-    copy: "Professional imagery that makes every profile, post, and promotion feel consistent.",
+    title: "Marketing and Customer Outreach",
+    summary:
+      "Straightforward messaging and outreach systems that help your business stay visible and responsive.",
+    items: [
+      "Customer-focused messaging",
+      "Lead follow-up systems",
+      "Customer outreach workflows",
+      "Local business visibility",
+      "Promotional campaign support",
+      "Social engagement systems",
+      "Review and reputation-support guidance",
+    ],
   },
   {
     number: "04",
-    title: "Editing + creative",
-    copy: "Polished edits, captions, graphics, and practical creative support without the agency runaround.",
+    title: "Websites and Digital Presence",
+    summary:
+      "Conversion-focused digital foundations that make your business easier to find and contact.",
+    items: [
+      "Landing-page creation",
+      "Website planning and setup",
+      "Website content organization",
+      "Conversion-focused contact pages",
+      "Business email setup",
+      "Domain and hosting guidance",
+      "Basic SEO and digital brand consistency",
+    ],
   },
   {
     number: "05",
-    title: "Content planning",
-    copy: "A clear plan for what to say, when to share it, and how each piece supports your goals.",
+    title: "CRM, Lead Management, and Business Systems",
+    summary:
+      "Organized tools for tracking inquiries, customer information, follow-up, and day-to-day work.",
+    items: [
+      "Airtable CRM setup",
+      "Website form-to-CRM planning",
+      "Lead tracking and contact-status organization",
+      "Follow-up notes and reminders",
+      "Workflow and file-storage systems",
+      "Scheduling and client communication tools",
+      "Internal dashboards and trackers",
+    ],
   },
   {
     number: "06",
-    title: "Customer messaging",
-    copy: "Straightforward words that make your value easier to understand and easier to act on.",
+    title: "AI, Automation, and Analytics",
+    summary:
+      "Practical technology that saves time, supports better decisions, and stays understandable to the owner.",
+    items: [
+      "AI tool integration",
+      "AI-assisted content workflows",
+      "Reusable prompt systems",
+      "Content-production automation",
+      "Business workflow automation",
+      "Marketing analytics and reporting",
+      "Lead, outreach, and process tracking",
+    ],
   },
   {
     number: "07",
-    title: "Consistent visibility",
-    copy: "Hands-on support that keeps your business showing up with purpose.",
+    title: "Business Organization and Operations",
+    summary:
+      "Clear documentation and practical systems that make the business easier to run and improve.",
+    items: [
+      "Standard operating procedures",
+      "Business process documentation",
+      "Project, task, and team organization",
+      "Budgeting-tool guidance",
+      "Administrative workflows",
+      "Operational checklists",
+      "Business setup and LLC preparation support",
+    ],
   },
 ];
 
@@ -57,17 +131,17 @@ const steps = [
   {
     number: "01",
     title: "Understand",
-    copy: "We learn about your business, goals, customers, and current challenges.",
+    copy: "We learn about your business, goals, customers, current systems, and challenges.",
   },
   {
     number: "02",
     title: "Create",
-    copy: "We develop useful, professional content that represents your business.",
+    copy: "We develop content, systems, messaging, and tools that represent your business.",
   },
   {
     number: "03",
     title: "Grow",
-    copy: "We help you build consistency, improve visibility, and create more opportunities for customer outreach.",
+    copy: "We help improve consistency, visibility, organization, and customer-outreach opportunities.",
   },
 ];
 
@@ -75,19 +149,17 @@ const trustPoints = [
   "Personal communication",
   "Strategy built around your business",
   "Professional content",
+  "Practical systems",
   "Clear next steps",
-  "Focused support for local businesses",
+  "Local-business focus",
+  "Hands-on support",
+  "One connected growth partner",
 ];
 
-function ScaleMark({ light = false }: { light?: boolean }) {
+function BrandMark({ light = false }: { light?: boolean }) {
   return (
     <span className={`brand-lockup${light ? " brand-lockup--light" : ""}`}>
-      <svg
-        className="brand-mark"
-        viewBox="0 0 48 48"
-        role="img"
-        aria-label="SCALE"
-      >
+      <svg className="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
         <rect width="48" height="48" rx="12" fill="#1F6F5F" />
         <path
           d="M15 13v22M15 13h21M15 22h16M15 31h11"
@@ -122,188 +194,125 @@ function PhoneIcon() {
   );
 }
 
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
-    "idle",
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" />
+    </svg>
   );
-  const [errorMessage, setErrorMessage] = useState("");
+}
 
-  const callHref = PHONE_HREF ? `tel:${PHONE_HREF}` : "#contact";
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("sending");
-    setErrorMessage("");
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await response.json()) as { error?: string };
-
-      if (!response.ok) {
-        throw new Error(data.error || "We could not send your message.");
-      }
-
-      form.reset();
-      setStatus("success");
-    } catch (error) {
-      setStatus("error");
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
-      );
-    }
-  }
-
+export default function Home() {
   return (
     <main>
       <header className="site-header">
         <div className="shell nav-wrap">
-          <a className="logo-link" href="#top" aria-label="SCALE home">
-            <ScaleMark />
+          <a className="logo-link" href="#top" aria-label="SCALE Growth Partners home">
+            <BrandMark light />
           </a>
-          <nav
-            className={`nav-links${menuOpen ? " nav-links--open" : ""}`}
-            aria-label="Primary navigation"
-          >
-            <a href="#services" onClick={() => setMenuOpen(false)}>
-              What we do
-            </a>
-            <a href="#process" onClick={() => setMenuOpen(false)}>
-              How it works
-            </a>
-            <a href="#founder" onClick={() => setMenuOpen(false)}>
-              Founder offer
-            </a>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>
-              Contact
-            </a>
+          <nav className="nav-links" aria-label="Primary navigation">
+            <a href="#services">Services</a>
+            <a href="#process">How it works</a>
+            <a href="#founder">Founder offer</a>
+            <a href="#contact">Contact</a>
           </nav>
-          <a className="header-call" href={callHref}>
+          <a className="header-call" href={PHONE_HREF}>
             <PhoneIcon />
-            Call SCALE
+            <span>{PHONE_DISPLAY}</span>
           </a>
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((current) => !current)}
-          >
-            <span />
-            <span />
-          </button>
+          <details className="mobile-nav">
+            <summary aria-label="Open navigation"><span /><span /></summary>
+            <nav aria-label="Mobile navigation">
+              <a href="#services">Services</a>
+              <a href="#process">How it works</a>
+              <a href="#founder">Founder offer</a>
+              <a href="#contact">Contact</a>
+              <a href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
+            </nav>
+          </details>
         </div>
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-glow" />
+        <div className="hero-glow" aria-hidden="true" />
         <div className="shell hero-grid">
           <div className="hero-copy reveal">
-            <p className="eyebrow eyebrow--light">
-              Content that earns attention. Support that feels personal.
-            </p>
+            <p className="eyebrow eyebrow--light">Gwinnett County small-business support</p>
             <h1>
-              Turn Your Business Into a Brand{" "}
-              <span>People Remember.</span>
+              Turn Your Business Into a Brand <span>People Remember.</span>
             </h1>
             <p className="hero-lede">
-              SCALE helps local businesses create better content, build a
-              stronger online presence, and turn attention into real
-              conversations with potential customers.
+              SCALE helps local businesses create better content, strengthen their online presence, and create
+              more opportunities to connect with customers.
             </p>
             <div className="hero-actions">
               <a className="button button--copper" href="#contact">
-                Let&apos;s Talk About Your Business
-                <ArrowIcon />
+                Let&apos;s Talk About Your Business <ArrowIcon />
               </a>
-              <a className="button button--ghost" href={callHref}>
-                <PhoneIcon />
-                Call SCALE Today
+              <a className="button button--ghost" href={PHONE_HREF}>
+                <PhoneIcon /> Call SCALE Today
               </a>
             </div>
-            <div className="hero-proof">
-              <div className="proof-line" />
-              <p>
-                Built for barbershops, salons, restaurants, gyms, and
-                owner-operated local businesses.
-              </p>
-            </div>
+            <a className="hero-phone" href={PHONE_HREF} aria-label={`Call SCALE at ${PHONE_DISPLAY}`}>
+              <span>Call or text</span>
+              <strong>{PHONE_DISPLAY}</strong>
+            </a>
           </div>
 
           <div className="hero-visual reveal reveal--delay">
             <div className="hero-image-wrap">
-              <img
+              <Image
                 src="/scale-local-business-hero.webp"
-                alt="A local business owner collaborating with a content creator"
-                width="1536"
-                height="865"
-                fetchPriority="high"
+                alt="A local barbershop owner reviewing video content with a creative partner"
+                width={1536}
+                height={864}
+                priority
+                sizes="(max-width: 800px) 92vw, 46vw"
               />
               <div className="image-shade" />
               <div className="image-tag">
-                <span>Hands-on partnership</span>
-                <strong>Content that feels like your business.</strong>
+                <span>Hands-on local partnership</span>
+                <strong>Creative work and practical systems, connected.</strong>
               </div>
             </div>
-            <div className="content-card">
-              <div className="content-card__top">
-                <span>Content plan</span>
-                <span className="status-dot">In motion</span>
-              </div>
-              <div className="content-card__bars">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="content-card__footer">
-                <span>Capture</span>
-                <span>Edit</span>
-                <span>Share</span>
-              </div>
+            <div className="growth-card" aria-label="SCALE support areas">
+              <span className="growth-card__label">A connected approach</span>
+              <div><span>Brand</span><i /></div>
+              <div><span>Systems</span><i /></div>
+              <div><span>Outreach</span><i /></div>
             </div>
-            <div className="copper-orbit" aria-hidden="true" />
           </div>
         </div>
-        <div className="hero-marquee" aria-label="SCALE services">
+        <div className="hero-marquee" aria-label="Selected SCALE services">
           <div className="marquee-track">
-            <span>Social media strategy</span><i />
-            <span>Short-form video</span><i />
-            <span>Photography</span><i />
-            <span>Content planning</span><i />
+            <span>Content creation</span><i />
             <span>Customer outreach</span><i />
-            <span>Social media strategy</span><i />
-            <span>Short-form video</span><i />
-            <span>Photography</span><i />
+            <span>Websites</span><i />
+            <span>CRM systems</span><i />
+            <span>AI workflows</span><i />
+            <span>Business operations</span><i />
+            <span>Content creation</span><i />
+            <span>Customer outreach</span><i />
+            <span>Websites</span><i />
+            <span>CRM systems</span><i />
+            <span>AI workflows</span><i />
+            <span>Business operations</span><i />
           </div>
         </div>
       </section>
 
-      <section className="problem section">
+      <section className="problem section" aria-labelledby="problem-heading">
         <div className="shell">
           <div className="section-intro two-col-intro">
             <div>
               <p className="eyebrow">The gap customers can see</p>
-              <h2>
-                Your Business May Be Great.{" "}
-                <span className="text-evergreen">
-                  Your Online Presence Should Show It.
-                </span>
+              <h2 id="problem-heading">
+                Your Business May Be Great. <span>Your Systems and Online Presence Should Show It.</span>
               </h2>
             </div>
             <p>
-              Running a business already takes everything you have. Marketing
-              often becomes the thing you know matters, but never quite have
-              enough time, content, or clarity to do consistently.
+              Running a business already demands your attention. Marketing, follow-up, and internal systems
+              can easily become disconnected—even when the work you deliver is excellent.
             </p>
           </div>
           <div className="challenge-grid">
@@ -311,79 +320,82 @@ export default function Home() {
               <article className="challenge-card" key={challenge}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <h3>{challenge}</h3>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M14 7l5 5-5 5" />
-                </svg>
               </article>
             ))}
           </div>
           <p className="problem-note">
-            The issue usually isn&apos;t the quality of your business. It&apos;s
-            making that quality visible to the people already looking for it.
+            The problem usually is not the quality of your business. It is making that quality visible,
+            organized, and easier for customers to act on.
           </p>
         </div>
       </section>
 
-      <section className="services section" id="services">
+      <section className="services section" id="services" aria-labelledby="services-heading">
         <div className="shell">
           <div className="section-intro services-intro">
             <div>
-              <p className="eyebrow eyebrow--light">The SCALE solution</p>
-              <h2>Practical Marketing Support Built Around Your Business.</h2>
+              <p className="eyebrow eyebrow--light">One practical growth partner</p>
+              <h2 id="services-heading">Practical Growth Support Built Around Your Business.</h2>
             </div>
-            <p>
-              No one-size-fits-all content calendar. SCALE works beside you to
-              make useful, professional content that still sounds, looks, and
-              feels like your brand.
-            </p>
-          </div>
-          <div className="services-grid">
-            {services.map((service, index) => (
-              <article
-                className={`service-card${
-                  index === 1 || index === 5 ? " service-card--accent" : ""
-                }`}
-                key={service.title}
-              >
-                <div className="service-card__top">
-                  <span>{service.number}</span>
-                  <span className="service-plus">+</span>
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.copy}</p>
-              </article>
-            ))}
-            <article className="service-card service-card--cta">
-              <p className="eyebrow">Not sure where to begin?</p>
-              <h3>Start with a real conversation.</h3>
-              <a href="#contact">
-                Tell us what&apos;s not working <ArrowIcon />
+            <div>
+              <p>
+                SCALE creates professional, useful, authentic content that looks and feels like the client&apos;s
+                actual business.
+              </p>
+              <a className="text-link text-link--light" href="#contact">
+                Start with your priorities <ArrowIcon />
               </a>
-            </article>
+            </div>
+          </div>
+
+          <div className="service-list">
+            {serviceCategories.map((service) => (
+              <details className="service-card" key={service.title}>
+                <summary>
+                  <span className="service-number">{service.number}</span>
+                  <span className="service-title-wrap">
+                    <strong>{service.title}</strong>
+                    <small>{service.summary}</small>
+                  </span>
+                  <span className="service-toggle" aria-hidden="true">+</span>
+                </summary>
+                <div className="service-details">
+                  <ul>
+                    {service.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <a href="#contact">Talk with SCALE about this <ArrowIcon /></a>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="advisory-note">
+            <span>Important note</span>
+            <p>
+              For business, legal, financial, or tax-related needs, SCALE provides organizational guidance and
+              preparation support—not legal, tax, or financial advice.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="process section" id="process">
+      <section className="process section" id="process" aria-labelledby="process-heading">
         <div className="shell">
           <div className="process-heading">
             <div>
               <p className="eyebrow">Simple by design</p>
-              <h2>From first conversation to consistent presence.</h2>
+              <h2 id="process-heading">A clear path from scattered ideas to focused action.</h2>
             </div>
             <p>
-              Clear next steps, focused execution, and a process built to fit
-              the realities of a busy local business.
+              We begin with the business in front of us, prioritize what matters, and build support around the
+              realities of running it.
             </p>
           </div>
           <div className="steps-grid">
             {steps.map((step, index) => (
               <article className="step-card" key={step.title}>
-                <div className="step-number">{step.number}</div>
-                <div className="step-line">
-                  <span />
-                  {index < steps.length - 1 && <i />}
-                </div>
+                <span className="step-number">{step.number}</span>
+                <div className="step-line"><span />{index < steps.length - 1 ? <i /> : null}</div>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
               </article>
@@ -392,23 +404,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="founder section" id="founder">
+      <section className="founder section" id="founder" aria-labelledby="founder-heading">
         <div className="shell">
           <div className="founder-card">
             <div className="founder-badge">Limited founding partnerships</div>
             <div className="founder-copy">
               <p className="eyebrow eyebrow--light">A hands-on first chapter</p>
-              <h2>Founding Client Opportunity</h2>
+              <h2 id="founder-heading">Founding Client Opportunity</h2>
               <p>
-                SCALE is currently working with a limited number of founding
-                businesses to develop hands-on marketing partnerships.
-                Founding clients receive personalized attention, focused
-                content support, and the opportunity to help shape how SCALE
-                serves local businesses.
+                SCALE is currently accepting a limited number of founding businesses for hands-on marketing
+                partnerships. Founding clients receive personalized attention, focused content support, and the
+                opportunity to help shape how SCALE serves local businesses.
               </p>
               <a className="button button--ivory" href="#contact">
-                Ask About the Founder Offer
-                <ArrowIcon />
+                Ask About the Founder Offer <ArrowIcon />
               </a>
             </div>
             <div className="founder-graphic" aria-hidden="true">
@@ -421,19 +430,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="trust section">
+      <section className="trust section" aria-labelledby="trust-heading">
         <div className="shell trust-grid">
           <div className="trust-copy">
-            <p className="eyebrow">A creative partner, not a black box</p>
-            <h2>Personal by design. Strategic where it counts.</h2>
+            <p className="eyebrow">Clear. Capable. Human.</p>
+            <h2 id="trust-heading">A connected partner, not an agency maze.</h2>
             <p>
-              SCALE is built for business owners who want a reliable creative
-              and marketing partner—not complicated jargon, handoffs between
-              departments, or campaigns copied from someone else.
+              SCALE is designed for small businesses that want a reliable creative and marketing partner—not
+              complicated jargon or one-size-fits-all campaigns.
             </p>
             <a href="#contact" className="text-link">
-              See what support could look like
-              <ArrowIcon />
+              See what support could look like <ArrowIcon />
             </a>
           </div>
           <div className="trust-list">
@@ -448,160 +455,38 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact section" id="contact">
+      <section className="contact section" id="contact" aria-labelledby="contact-heading">
         <div className="shell contact-grid">
           <div className="contact-copy">
             <p className="eyebrow eyebrow--light">Start the conversation</p>
-            <h2>Let&apos;s See What SCALE Can Do for Your Business.</h2>
+            <h2 id="contact-heading">Let&apos;s See What SCALE Can Do for Your Business.</h2>
             <p>
-              Tell us a little about your business and what you want to
-              improve. We&apos;ll reach out to start the conversation.
+              Tell us a little about your business and what you want to improve. We&apos;ll reach out to start the
+              conversation.
             </p>
             <div className="contact-direct">
-              <p>Prefer to talk?</p>
-              <a href={callHref}>
+              <a href={PHONE_HREF}>
                 <span className="contact-icon"><PhoneIcon /></span>
-                <span>
-                  <small>Call SCALE today</small>
-                  <strong>{PHONE_DISPLAY}</strong>
-                </span>
+                <span><small>Call SCALE today</small><strong>{PHONE_DISPLAY}</strong></span>
+              </a>
+              <a href={`mailto:${EMAIL}`}>
+                <span className="contact-icon"><MailIcon /></span>
+                <span><small>Email SCALE</small><strong>{EMAIL}</strong></span>
               </a>
             </div>
-            <div className="contact-principles">
-              <span>No pressure.</span>
-              <span>No hard sell.</span>
-              <span>Just a useful first conversation.</span>
-            </div>
+            <p className="service-area">Serving owner-operated businesses throughout Gwinnett County, Georgia.</p>
           </div>
-
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-heading">
-              <span>Tell us about your business</span>
-              <span>All fields marked * are required</span>
-            </div>
-            <div className="form-grid">
-              <label>
-                Full name *
-                <input name="fullName" type="text" autoComplete="name" required />
-              </label>
-              <label>
-                Business name *
-                <input name="businessName" type="text" required />
-              </label>
-              <label>
-                Phone number *
-                <input
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  required
-                />
-              </label>
-              <label>
-                Email address *
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-              <label>
-                Business type
-                <select name="businessType" defaultValue="">
-                  <option value="" disabled>
-                    Select your business type
-                  </option>
-                  <option>Barbershop</option>
-                  <option>Salon or beauty</option>
-                  <option>Restaurant or food service</option>
-                  <option>Gym or fitness</option>
-                  <option>Home or local service</option>
-                  <option>Other owner-operated business</option>
-                </select>
-              </label>
-              <label>
-                Preferred contact method
-                <select name="preferredContact" defaultValue="Phone call">
-                  <option>Phone call</option>
-                  <option>Text message</option>
-                  <option>Email</option>
-                </select>
-              </label>
-              <label className="form-full">
-                What would you like help with? *
-                <select name="helpWith" defaultValue="" required>
-                  <option value="" disabled>
-                    Choose the closest fit
-                  </option>
-                  <option>Social media content</option>
-                  <option>Short-form video</option>
-                  <option>Photography and visual branding</option>
-                  <option>Video editing</option>
-                  <option>Content planning</option>
-                  <option>Customer messaging and outreach</option>
-                  <option>I&apos;m not sure yet</option>
-                </select>
-              </label>
-              <label className="form-full">
-                Additional message
-                <textarea
-                  name="message"
-                  rows={4}
-                  placeholder="What would you like your online presence to do better?"
-                />
-              </label>
-            </div>
-            <label className="consent">
-              <input name="consent" type="checkbox" value="yes" required />
-              <span>
-                I agree that SCALE may contact me about this inquiry. *
-              </span>
-            </label>
-            <input
-              aria-hidden="true"
-              className="honey"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-            />
-            <button
-              className="button button--copper submit-button"
-              type="submit"
-              disabled={status === "sending"}
-            >
-              {status === "sending" ? "Sending..." : "Start the Conversation"}
-              <ArrowIcon />
-            </button>
-            <div className="form-status" aria-live="polite">
-              {status === "success" && (
-                <p className="status-success">
-                  Thank you. Your message has been received, and SCALE will be
-                  in touch soon.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="status-error">{errorMessage}</p>
-              )}
-            </div>
-          </form>
+          <LeadForm />
         </div>
       </section>
 
-      <section className="final-cta">
+      <section className="final-cta" aria-labelledby="final-heading">
         <div className="shell final-cta__inner">
           <p className="eyebrow">Your next chapter can start here</p>
-          <h2>Your Business Has a Story. Let&apos;s Help More People See It.</h2>
+          <h2 id="final-heading">Your Business Has a Story. Let&apos;s Help More People See It.</h2>
           <div>
-            <a className="button button--navy" href={callHref}>
-              <PhoneIcon />
-              Call {PHONE_DISPLAY}
-            </a>
-            <a className="button button--outline" href="#contact">
-              Send Us a Message
-              <ArrowIcon />
-            </a>
+            <a className="button button--navy" href={PHONE_HREF}><PhoneIcon /> Call {PHONE_DISPLAY}</a>
+            <a className="button button--outline" href="#contact">Send Us a Message <ArrowIcon /></a>
           </div>
         </div>
       </section>
@@ -609,33 +494,35 @@ export default function Home() {
       <footer className="site-footer">
         <div className="shell footer-top">
           <div className="footer-brand">
-            <ScaleMark light />
+            <BrandMark light />
             <p>
-              Hands-on content and marketing support for local businesses ready
-              to show up with more clarity and consistency.
+              Practical growth, content, technology, and operations support for owner-operated businesses in
+              Gwinnett County.
             </p>
           </div>
           <div>
             <p className="footer-label">Explore</p>
-            <a href="#services">What we do</a>
+            <a href="#services">Services</a>
             <a href="#process">How it works</a>
             <a href="#founder">Founder offer</a>
             <a href="#contact">Contact</a>
           </div>
           <div>
             <p className="footer-label">Contact</p>
-            <a href={callHref}>{PHONE_DISPLAY}</a>
-            <a href="#contact">{EMAIL_DISPLAY}</a>
-            <span className="social-note">Social links will be added here.</span>
+            <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <span>Gwinnett County, Georgia</span>
+          </div>
+          <div>
+            <p className="footer-label">Follow</p>
+            <a href="https://www.instagram.com/workwithscale/" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61592872193348" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@workwithscale" target="_blank" rel="noreferrer">TikTok</a>
           </div>
         </div>
-        <div className="shell footer-bottom" id="privacy">
-          <p>© {new Date().getFullYear()} SCALE Growth Partners.</p>
-          <p>
-            Privacy note: Information submitted through this site is used only
-            to respond to your inquiry.
-          </p>
-          <a href="#privacy">Privacy Policy</a>
+        <div className="shell footer-bottom">
+          <p>© {new Date().getFullYear()} SCALE Growth Partners. All rights reserved.</p>
+          <Link href="/privacy">Privacy Policy</Link>
         </div>
       </footer>
     </main>

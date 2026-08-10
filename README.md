@@ -1,8 +1,8 @@
-# SCALE Website
+# SCALE Growth Partners Website
 
-Lead-generation landing page for SCALE Growth Partners, built with Next.js.
+Conversion-focused Next.js landing page for [SCALE Growth Partners](https://workwithscale.com), serving owner-operated businesses throughout Gwinnett County, Georgia.
 
-## Run locally
+## Local development
 
 ```bash
 npm install
@@ -11,34 +11,46 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## Deploy on Vercel
+## Lead form and Airtable
 
-1. Push this folder to a GitHub repository.
-2. Import the repository into Vercel.
-3. Keep the detected framework as **Next.js**.
-4. Add the environment variables below.
-5. Deploy.
-
-## Contact-form environment variables
+The lead form posts to `POST /api/leads`. The route validates the submission server-side and is ready to create an Airtable record after the production variables are configured in Vercel.
 
 ```text
-RESEND_API_KEY=
-SCALE_CONTACT_EMAIL=
-SCALE_FROM_EMAIL=SCALE Website <hello@workwithscale.com>
+AIRTABLE_API_KEY=
+AIRTABLE_BASE_ID=
+AIRTABLE_TABLE_NAME=
+SCALE_NOTIFICATION_EMAIL=admin.scalegrowth@gmail.com
 ```
 
-The form intentionally returns a setup message until `RESEND_API_KEY` and
-`SCALE_CONTACT_EMAIL` are configured. Verify the sending domain in Resend
-before using a `workwithscale.com` sender.
+Never add real credentials to this repository. Add them in Vercel Project Settings → Environment Variables. `SCALE_NOTIFICATION_EMAIL` is reserved for the future notification workflow.
 
-## Business placeholders
+The Airtable table should include fields matching these API keys:
 
-Before launch, replace these constants at the top of `app/page.tsx`:
+- `fullName`
+- `businessName`
+- `phone`
+- `email`
+- `businessType`
+- `preferredContact`
+- `servicesNeeded`
+- `message`
+- `consent`
+- `source`
+- `submittedAt`
+- `leadStatus`
+- `internalNotes`
+- `nextFollowUpDate` (managed in Airtable)
 
-```ts
-const PHONE_DISPLAY = "[INSERT PHONE NUMBER]";
-const PHONE_HREF = "";
-const EMAIL_DISPLAY = "[INSERT SCALE EMAIL]";
-```
+An `assignedTeamMember` field can also be added in Airtable for future internal ownership.
 
-Add real social links in the footer when they are available.
+## Deployment
+
+The repository is connected to Vercel. A push to the configured production branch triggers a deployment. DNS remains managed through Namecheap.
+
+Before launch, verify:
+
+1. All Airtable environment variables exist in Vercel.
+2. The Airtable field names match the keys above.
+3. A test lead creates a record successfully.
+4. Any notification automation reaches `admin.scalegrowth@gmail.com`.
+5. The draft privacy policy has received appropriate legal review.
