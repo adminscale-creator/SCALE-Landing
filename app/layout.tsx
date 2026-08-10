@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/scale-local-business-hero.webp",
+        url: "/scale-workspace-editorial-v2.webp",
         width: 1536,
         height: 864,
         alt: "A professional content-creation and business-growth workspace",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/scale-local-business-hero.webp"],
+    images: ["/scale-workspace-editorial-v2.webp"],
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };

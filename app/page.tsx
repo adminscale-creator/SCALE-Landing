@@ -223,8 +223,8 @@ export default function Home() {
           </a>
           <nav className="nav-links" aria-label="Primary navigation">
             <a href="#services">Services</a>
-            <a href="#process">How it works</a>
-            <a href="#founder">Founder offer</a>
+            <a href="#process">How It Works</a>
+            <a href="#founder">Founder Offer</a>
             <a href="#contact">Contact</a>
           </nav>
           <a className="header-call" href={PHONE_HREF}>
@@ -235,8 +235,8 @@ export default function Home() {
             <summary aria-label="Open navigation"><span /><span /></summary>
             <nav aria-label="Mobile navigation">
               <a href="#services">Services</a>
-              <a href="#process">How it works</a>
-              <a href="#founder">Founder offer</a>
+              <a href="#process">How It Works</a>
+              <a href="#founder">Founder Offer</a>
               <a href="#contact">Contact</a>
               <a href={PHONE_HREF}>Call {PHONE_DISPLAY}</a>
             </nav>
@@ -278,24 +278,13 @@ export default function Home() {
           <div className="hero-visual reveal reveal--delay">
             <div className="hero-image-wrap">
               <Image
-                src="/scale-local-business-hero.webp"
-                alt="A professional camera, smartphone, tablet, and planning tools arranged for content and business growth"
+                src="/scale-workspace-editorial-v2.webp"
+                alt="A naturally lit creative workspace with a camera, laptop, phone, and planning notebook"
                 width={1536}
                 height={864}
                 priority
                 sizes="(max-width: 800px) 92vw, 46vw"
               />
-              <div className="image-shade" />
-              <div className="image-tag">
-                <span>Creative work. Remote-ready delivery.</span>
-                <strong>Content, systems, and strategy—built to work together.</strong>
-              </div>
-            </div>
-            <div className="growth-card" aria-label="SCALE support areas">
-              <span className="growth-card__label">A connected approach</span>
-              <div><span>Brand</span><i /></div>
-              <div><span>Systems</span><i /></div>
-              <div><span>Outreach</span><i /></div>
             </div>
           </div>
         </div>
