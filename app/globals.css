@@ -1715,8 +1715,10 @@ h2 {
   .hero-grid { grid-template-columns: 1fr; gap: 54px; }
   .hero-copy { max-width: 720px; }
   .hero-copy h1 { max-width: 660px; }
-  .hero-visual { width: min(560px, 92%); margin-inline: auto; }
-  .hero-image-wrap { aspect-ratio: 0.95; }
+  .hero-visual { width: 100%; max-width: 720px; margin-inline: auto; padding: 0; }
+  .hero-image-wrap { aspect-ratio: 16 / 9; border-radius: 32px; }
+  .hero-image-wrap img { object-fit: cover; object-position: center; }
+  .growth-card { right: 18px; bottom: -22px; }
   .two-col-intro,
   .services-intro,
   .process-heading { grid-template-columns: 1fr; gap: 28px; }
@@ -1750,10 +1752,12 @@ h2 {
   .bilingual-pill strong { width: 100%; padding-left: 27px; }
   .hero-actions { display: grid; }
   .hero-actions .button { width: 100%; }
-  .hero-visual { width: 100%; padding-right: 0; }
-  .hero-image-wrap { aspect-ratio: 0.86; border-radius: 150px 150px 22px 22px; }
-  .image-tag { right: 20px; bottom: 20px; left: 20px; }
-  .growth-card { right: 10px; bottom: 45px; width: 194px; }
+  .hero-grid { gap: 38px; }
+  .hero-visual { width: 100%; max-width: none; padding: 0; }
+  .hero-image-wrap { aspect-ratio: 16 / 9; border-radius: 22px; }
+  .hero-image-wrap img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .image-tag,
+  .growth-card { display: none; }
   .challenge-grid { grid-template-columns: 1fr; }
   .challenge-card { min-height: 126px !important; }
   .challenge-card h3 { margin-top: 27px; }
