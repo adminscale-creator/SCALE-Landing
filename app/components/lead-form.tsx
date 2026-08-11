@@ -48,11 +48,10 @@ export default function LeadForm() {
       businessType: String(formData.get("businessType") || ""),
       preferredContact: String(formData.get("preferredContact") || ""),
       preferredLanguage: String(formData.get("preferredLanguage") || ""),
-      servicesNeeded: selectedServices.join(", "),
+      servicesNeeded: selectedServices,
       message: String(formData.get("message") || ""),
       consent: formData.get("consent") === "yes",
       companyWebsite: String(formData.get("companyWebsite") || ""),
-      source: "workwithscale.com",
     };
 
     try {
