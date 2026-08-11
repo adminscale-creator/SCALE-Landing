@@ -1,17 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-
-const serviceOptions = [
-  "Social media and brand presence",
-  "Content and creative production",
-  "Marketing and customer outreach",
-  "Websites and digital presence",
-  "CRM, lead management, and systems",
-  "AI, automation, and analytics",
-  "Business organization and operations",
-  "Not sure yet",
-];
+import { PREFERRED_CONTACT_OPTIONS, SERVICE_OPTIONS } from "@/app/lib/lead-options";
 
 function ArrowIcon() {
   return (
@@ -60,10 +50,11 @@ export default function LeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = (await response.json()) as { error?: string };
+      const data = (await response.json()) as { error?: string; code?: string };
 
       if (!response.ok) {
-        throw new Error(data.error || "We could not send your message.");
+        const reference = data.code ? ` Reference: ${data.code}.` : "";
+        throw new Error(`${data.error || "We could not send your message."}${reference}`);
       }
 
       form.reset();
@@ -105,10 +96,12 @@ export default function LeadForm() {
         </label>
         <label>
           Preferred contact method
-          <select name="preferredContact" defaultValue="Phone call">
-            <option>Phone call</option>
-            <option>Text message</option>
-            <option>Email</option>
+          <select name="preferredContact" defaultValue={PREFERRED_CONTACT_OPTIONS[0].formValue}>
+            {PREFERRED_CONTACT_OPTIONS.map((option) => (
+              <option key={option.formValue} value={option.formValue}>
+                {option.formValue}
+              </option>
+            ))}
           </select>
         </label>
         <label className="language-field">
@@ -124,10 +117,10 @@ export default function LeadForm() {
       <fieldset className="service-options">
         <legend>Services or support needed *</legend>
         <div>
-          {serviceOptions.map((service) => (
-            <label key={service}>
-              <input name="servicesNeeded" type="checkbox" value={service} />
-              <span>{service}</span>
+          {SERVICE_OPTIONS.map((service) => (
+            <label key={service.label}>
+              <input name="servicesNeeded" type="checkbox" value={service.label} />
+              <span>{service.label}</span>
             </label>
           ))}
         </div>

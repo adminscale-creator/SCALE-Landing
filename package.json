@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:lead-contract": "node --test --experimental-strip-types tests/leads-contract.test.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.8",
