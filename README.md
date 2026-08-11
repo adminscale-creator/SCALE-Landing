@@ -38,6 +38,10 @@ The website fields are mapped to the current Airtable CRM columns:
 - `Pipeline Status` (`New Lead`)
 - `Notes & Follow-up` (preferred language, original business type, and consent record)
 
+The production route is locked to Airtable base `appiI0loeNXMzVhjw` and table
+`tblhz9v0OR0Ij4AG4`. Records are written using Airtable's immutable field IDs so
+renaming a visible column does not silently break website submissions.
+
 ## Deployment
 
 The repository is connected to Vercel. A push to the configured production branch triggers a deployment. DNS remains managed through Namecheap.

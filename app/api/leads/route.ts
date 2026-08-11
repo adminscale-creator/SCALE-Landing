@@ -1,4 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  AIRTABLE_LEADS_DESTINATION,
+  buildAirtableFields,
+  classifyAirtableFailure,
+} from "./airtable-contract";
+import { mapBusinessType, mapPreferredContact, mapServices } from "@/app/lib/lead-options";
 
 export const runtime = "nodejs";
 
@@ -18,19 +24,6 @@ type LeadPayload = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const SERVICE_MAPPING: Record<string, string[]> = {
-  "Social media and brand presence": ["Social Media Strategy", "Branding"],
-  "Content and creative production": ["Content Creation"],
-  "Marketing and customer outreach": ["Customer Outreach"],
-  "Websites and digital presence": ["Website or Landing Page"],
-  "CRM, lead management, and systems": ["CRM Setup"],
-  "AI, automation, and analytics": ["Business Automation"],
-  "Business organization and operations": ["Business Setup Support"],
-  "Not sure yet": ["Not Sure Yet"],
-};
-
-const AIRTABLE_SERVICE_OPTIONS = new Set(Object.values(SERVICE_MAPPING).flat());
-
 function clean(value: unknown, maxLength = 2000) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
@@ -45,50 +38,6 @@ function cleanStringArray(value: unknown, maxItems = 12) {
     .slice(0, maxItems)
     .map((item) => clean(item, 160))
     .filter(Boolean);
-}
-
-function mapServices(services: string[]) {
-  return [
-    ...new Set(
-      services.flatMap((service) => {
-        if (SERVICE_MAPPING[service]) {
-          return SERVICE_MAPPING[service];
-        }
-
-        return AIRTABLE_SERVICE_OPTIONS.has(service) ? [service] : [];
-      }),
-    ),
-  ];
-}
-
-function mapPreferredContact(value: string) {
-  const contactMethods: Record<string, string> = {
-    "phone call": "Phone Call",
-    "text message": "Text Message",
-    email: "Email",
-  };
-
-  return contactMethods[value.toLowerCase()] || "Phone Call";
-}
-
-function mapBusinessType(value: string) {
-  const normalized = value.toLowerCase();
-
-  if (!normalized) return "";
-  if (normalized.includes("barber")) return "Barbershop";
-  if (normalized.includes("salon")) return "Salon";
-  if (normalized.includes("restaurant") || normalized.includes("cafe") || normalized.includes("food")) {
-    return "Restaurant";
-  }
-  if (normalized.includes("gym") || normalized.includes("fitness")) return "Gym/Fitness";
-  if (normalized.includes("retail") || normalized.includes("store")) return "Retail";
-  if (normalized.includes("home service") || normalized.includes("contractor")) return "Home Service";
-  if (normalized.includes("professional service") || normalized.includes("consult")) {
-    return "Professional Service";
-  }
-  if (normalized.includes("nonprofit") || normalized.includes("non-profit")) return "Nonprofit";
-
-  return "Other";
 }
 
 export async function POST(request: NextRequest) {
@@ -128,15 +77,33 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }
 
-  const airtableAccessToken = process.env.AIRTABLE_ACCESS_TOKEN;
-  const airtableBaseId = process.env.AIRTABLE_BASE_ID;
-  const airtableTableId = process.env.AIRTABLE_TABLE_ID;
+  const airtableAccessToken = process.env.AIRTABLE_ACCESS_TOKEN?.trim();
+  const airtableBaseId = process.env.AIRTABLE_BASE_ID?.trim();
+  const airtableTableId = process.env.AIRTABLE_TABLE_ID?.trim();
 
   if (!airtableAccessToken || !airtableBaseId || !airtableTableId) {
     return NextResponse.json(
       {
         error:
           "Online form delivery is being connected. Please call 470-756-2689 or email admin.scalegrowth@gmail.com.",
+        code: "FORM_CONFIGURATION_MISSING",
+      },
+      { status: 503 },
+    );
+  }
+
+  if (
+    airtableBaseId !== AIRTABLE_LEADS_DESTINATION.baseId ||
+    airtableTableId !== AIRTABLE_LEADS_DESTINATION.tableId
+  ) {
+    console.error("Airtable lead destination mismatch", {
+      baseIdMatches: airtableBaseId === AIRTABLE_LEADS_DESTINATION.baseId,
+      tableIdMatches: airtableTableId === AIRTABLE_LEADS_DESTINATION.tableId,
+    });
+    return NextResponse.json(
+      {
+        error: "We could not send your message. Please call or email SCALE instead.",
+        code: "FORM_DESTINATION_MISMATCH",
       },
       { status: 503 },
     );
@@ -162,19 +129,17 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         records: [
           {
-            fields: {
-              "Full Name": fullName,
-              "Business Name": businessName,
-              "Email Address": email,
-              "Phone Number": phone,
-              "Preferred Contact Method": mapPreferredContact(preferredContact),
-              ...(airtableBusinessType ? { "Business Type": airtableBusinessType } : {}),
-              "Lead Source": "Website Form",
-              "Services Interested In": servicesNeeded,
-              ...(message ? { "Lead Message or Business Needs": message } : {}),
-              "Pipeline Status": "New Lead",
-              "Notes & Follow-up": notes,
-            },
+            fields: buildAirtableFields({
+              fullName,
+              businessName,
+              email,
+              phone,
+              preferredContact: mapPreferredContact(preferredContact),
+              businessType: airtableBusinessType,
+              servicesNeeded,
+              message,
+              notes,
+            }),
           },
         ],
       }),
@@ -186,20 +151,28 @@ export async function POST(request: NextRequest) {
       const airtableError = (await airtableResponse.json().catch(() => null)) as
         | { error?: { type?: string } }
         | null;
-      console.error(
-        "Airtable lead submission failed",
-        airtableResponse.status,
-        airtableError?.error?.type || "Unknown Airtable error",
-      );
+      const errorType = airtableError?.error?.type || "Unknown Airtable error";
+      const diagnosticCode = classifyAirtableFailure(airtableResponse.status, errorType);
+      console.error("Airtable lead submission failed", {
+        status: airtableResponse.status,
+        errorType,
+        diagnosticCode,
+      });
       return NextResponse.json(
-        { error: "We could not send your message. Please call or email SCALE instead." },
+        {
+          error: "We could not send your message. Please call or email SCALE instead.",
+          code: diagnosticCode,
+        },
         { status: 502 },
       );
     }
   } catch (error) {
     console.error("Airtable lead submission error", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json(
-      { error: "We could not send your message. Please call or email SCALE instead." },
+      {
+        error: "We could not send your message. Please call or email SCALE instead.",
+        code: "FORM_AIRTABLE_UNAVAILABLE",
+      },
       { status: 502 },
     );
   }
