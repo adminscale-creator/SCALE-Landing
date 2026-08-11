@@ -13,36 +13,30 @@ Open `http://localhost:3000`.
 
 ## Lead form and Airtable
 
-The lead form posts to `POST /api/leads`. The route validates the submission server-side and is ready to create an Airtable record after the production variables are configured in Vercel.
+The lead form posts to `POST /api/leads`. The route validates the submission server-side and creates a record in the Airtable `LEADS` table after the production variables are configured in Vercel.
 
 ```text
-AIRTABLE_API_KEY=
+AIRTABLE_ACCESS_TOKEN=
 AIRTABLE_BASE_ID=
-AIRTABLE_TABLE_NAME=
+AIRTABLE_TABLE_ID=
 SCALE_NOTIFICATION_EMAIL=admin.scalegrowth@gmail.com
 ```
 
 Never add real credentials to this repository. Add them in Vercel Project Settings → Environment Variables. `SCALE_NOTIFICATION_EMAIL` is reserved for the future notification workflow.
 
-The Airtable table should include fields matching these API keys:
+The website fields are mapped to the current Airtable CRM columns:
 
-- `fullName`
-- `businessName`
-- `phone`
-- `email`
-- `businessType`
-- `preferredContact`
-- `preferredLanguage`
-- `servicesNeeded`
-- `message`
-- `consent`
-- `source`
-- `submittedAt`
-- `leadStatus`
-- `internalNotes`
-- `nextFollowUpDate` (managed in Airtable)
-
-An `assignedTeamMember` field can also be added in Airtable for future internal ownership.
+- `Full Name`
+- `Business Name`
+- `Email Address`
+- `Phone Number`
+- `Preferred Contact Method`
+- `Business Type`
+- `Lead Source` (`Website Form`)
+- `Services Interested In`
+- `Lead Message or Business Needs`
+- `Pipeline Status` (`New Lead`)
+- `Notes & Follow-up` (preferred language, original business type, and consent record)
 
 ## Deployment
 
@@ -51,7 +45,7 @@ The repository is connected to Vercel. A push to the configured production branc
 Before launch, verify:
 
 1. All Airtable environment variables exist in Vercel.
-2. The Airtable field names match the keys above.
+2. The Airtable field names and select options match the mappings above.
 3. A test lead creates a record successfully.
 4. Any notification automation reaches `admin.scalegrowth@gmail.com`.
 5. The draft privacy policy has received appropriate legal review.
